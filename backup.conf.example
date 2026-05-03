@@ -1,0 +1,29 @@
+# PostgreSQL Backup Configuration
+# Copy this file to backup.conf and fill in your values.
+# Do NOT commit backup.conf — it contains your password.
+
+# Path to PostgreSQL bin directory (where pg_dump.exe lives)
+# Adjust the version number to match your PostgreSQL installation
+PG_BIN=C:\Program Files\PostgreSQL\18\bin
+
+# Connection settings
+PG_HOST=localhost
+PG_PORT=5432
+PG_USER=postgres
+PG_PASSWORD=your_password_here
+
+# Space-separated list of databases to back up
+DATABASES=db1 db2 db3
+
+# Destination folder for backups (no quotes, even if path contains spaces)
+BACKUP_DIR=C:\Backups\postgresql
+
+# Number of backup versions to keep per database (older ones will be deleted)
+VERSIONS_TO_KEEP=7
+
+# Backup format: plain (SQL text), custom (pg_restore compatible), tar
+BACKUP_FORMAT=custom
+
+# File extension matching the format above
+# plain -> .sql | custom -> .dump | tar -> .tar
+BACKUP_EXT=.dump
