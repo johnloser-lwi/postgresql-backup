@@ -2,20 +2,25 @@
 # Copy this file to backup.conf and fill in your values.
 # Do NOT commit backup.conf — it contains your password.
 
-# Path to PostgreSQL bin directory (where pg_dump.exe lives)
+# Path to PostgreSQL bin directory (where pg_dump / pg_dump.exe lives)
 # Adjust the version number to match your PostgreSQL installation
+#   Windows:          C:\Program Files\PostgreSQL\18\bin
+#   macOS (Homebrew): /opt/homebrew/opt/postgresql@18/bin
 PG_BIN=C:\Program Files\PostgreSQL\18\bin
 
 # Connection settings
 PG_HOST=localhost
 PG_PORT=5432
 PG_USER=postgres
+# Leave empty if the server needs no password (e.g. local trust auth).
+# backup.sh accepts an empty value; backup.bat requires one.
 PG_PASSWORD=your_password_here
 
 # Space-separated list of databases to back up
 DATABASES=db1 db2 db3
 
 # Destination folder for backups (no quotes, even if path contains spaces)
+#   macOS example: /Users/you/Backups/postgresql
 BACKUP_DIR=C:\Backups\postgresql
 
 # Number of backup versions to keep per database (older ones will be deleted)
